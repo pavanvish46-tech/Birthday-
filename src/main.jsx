@@ -6,15 +6,15 @@ import "./style.css";
 
 const scenes = [
   { id:"intro", eyebrow:"A LITTLE CELEBRATION", title:<>A day for<br/><em>someone special.</em></>, copy:"A few photographs, a lot of memories, and one very special birthday.", button:"Open your surprise" },
-  { id:"hero", eyebrow:"TODAY IS ALL ABOUT YOU", title:<>Happy Birthday,<br/><em>Pankaj Chachu!</em></>, copy:"Wishing you a year filled with good health, peaceful days, big smiles and countless reasons to celebrate.", image:"/photos/02-pankaj-formal.png", button:"See your memories" },
+  { id:"hero", eyebrow:"TODAY IS ALL ABOUT YOU", title:<>Happy Birthday,<br/><em>Pankaj Chachu!</em></>, copy:"Wishing you a year filled with good health, peaceful days, big smiles and countless reasons to celebrate.", image:"./photos/02-pankaj-formal.png", button:"See your memories" },
   { id:"portrait", eyebrow:"01 / THE PERSON OF THE DAY", title:<>Some people are<br/><em>one of a kind.</em></>, copy:"A little appreciation for the person we are celebrating today.", photos:[
-    ["/photos/01-pankaj-younger.png","A timeless classic"],["/photos/02-pankaj-formal.png","Always effortlessly elegant"]
+    ["./photos/01-pankaj-younger.png","A timeless classic"],["./photos/02-pankaj-formal.png","Always effortlessly elegant"]
   ], button:"Continue to the journey" },
   { id:"couple", eyebrow:"02 / A BEAUTIFUL JOURNEY", title:<>Two hearts.<br/><em>Many memories.</em></>, copy:"A collection of moments that deserve their own little corner. May the laughter and togetherness keep growing.", photos:[
-    ["/photos/03-wedding-couple-1.png","The beginning of forever"],["/photos/04-wedding-couple-2.png","A moment, a lifetime"],["/photos/05-couple-moment-1.png","The little moments matter"],["/photos/06-couple-moment-2.png","Side by side"],["/photos/07-wedding-stage.jpg","A day worth remembering"]
+    ["./photos/03-wedding-couple-1.png","The beginning of forever"],["./photos/04-wedding-couple-2.png","A moment, a lifetime"],["./photos/05-couple-moment-1.png","The little moments matter"],["./photos/06-couple-moment-2.png","Side by side"],["./photos/07-wedding-stage.jpg","A day worth remembering"]
   ], button:"See family moments" },
   { id:"family", eyebrow:"03 / FAMILY FRAMES", title:<>Your people make<br/><em>life beautiful.</em></>, copy:"Family is made of little moments that turn into the biggest memories.", photos:[
-    ["/photos/08-celebration-memory.jpg","Good people. Good memories"],["/photos/09-family-memory.png","Family, all in one frame"],["/photos/10-family-portrait.jpg","A little piece of our story"]
+    ["./photos/08-celebration-memory.jpg","Good people. Good memories"],["./photos/09-family-memory.png","Family, all in one frame"],["./photos/10-family-portrait.jpg","A little piece of our story"]
   ], button:"A note from me" },
   { id:"letter", eyebrow:"04 / A NOTE FROM THE HEART", title:<>Dear Pankaj<br/><em>Chachu,</em></>, copy:"Bas itna kehna hai ki aap hum sabke liye bahut special ho. Aapki life ka har naya saal khushiyon, achhi sehat, sukoon aur naye experiences se bhara rahe. Hamesha aise hi haste rahiye, apne loved ones ke saath khoobsurat memories banate rahiye, aur jo bhi dreams hain woh poore hon. Thank you for being you. Bahut saara pyaar aur best wishes — aapka, Pawan.", button:"Make a birthday wish" },
   { id:"cake", eyebrow:"05 / MAKE A WISH", title:<>One more year.<br/><em>More reasons to smile.</em></>, copy:"Tap the cake to blow out the candles and make a wish.", button:"See your final surprise" },
@@ -28,7 +28,7 @@ function App(){
   const prev=()=>setIndex(v=>Math.max(0,v-1));
   const toggleMusic=async()=>{try{if(audio.current.paused){await audio.current.play();setMusicOn(true)}else{audio.current.pause();setMusicOn(false)}}catch{setMusicOn(false)}};
   return <main className="app">
-    <audio ref={audio} loop src="/music/birthday-song.mp3"/>
+    <audio ref={audio} loop src="./music/birthday-song.mp3"/>
     <button className="music-control" onClick={toggleMusic}>{musicOn?<Volume2 size={16}/>:<Music2 size={16}/>}<span>{musicOn?"Music on":"Play music"}</span></button>
     <div className="progress"><span style={{width:`${((index+1)/scenes.length)*100}%`}}/></div>
     <AnimatePresence mode="wait">
