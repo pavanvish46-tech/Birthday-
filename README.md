@@ -9,6 +9,10 @@ npm install
 npm run dev
 ```
 
+## Deploy on GitHub Pages
+
+This project uses a relative Vite base (`./`) so it can run from a GitHub Pages repository URL such as `username.github.io/repository/`. Build it with `npm run build`, then publish the generated `dist` folder using GitHub Actions or a Pages deployment workflow.
+
 ## Deploy on Netlify
 
 1. Push this folder to a GitHub repository.
